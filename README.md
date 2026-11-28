@@ -8,7 +8,38 @@ Build a Python API that serves a fictional profile from a reusable `Profile` mod
 
 ## Windows development
 
-Use PowerShell with Git for Windows and Python 3.13. Verify the tools with `git --version` and `py -3.13 --version`. If the `py` launcher is unavailable, `python --version` should report Python 3.13. The setup issue tracks getting the first development machine ready.
+Use PowerShell with Git for Windows and Docker Desktop. Install uv and, if you want the Make shortcuts, GNU Make. Open a new terminal after installing them so it picks up the updated PATH.
+
+```powershell
+winget install --id astral-sh.uv --exact
+winget install --id ezwinports.make --exact
+```
+
+From the repository root, install the pinned Python and create the local environment. In VS Code, select `.venv\Scripts\python.exe` as the Python interpreter.
+
+```powershell
+uv python install 3.15.2
+uv sync --locked
+```
+
+### Run the API with Docker Compose
+
+Start Docker Desktop, then run the following from the repository root.
+
+```powershell
+make up
+curl.exe -fsS http://127.0.0.1:8000/health
+```
+
+The endpoint responds with `{"status":"ok"}`. The API docs are available at <http://127.0.0.1:8000/docs>. To change the host port, copy `.env.example` to `.env`, edit `ASKCV_PORT`, and use that port when making requests.
+
+| Task | GNU Make | Direct PowerShell command |
+| --- | --- | --- |
+| Run tests | `make test` | `uv run --locked python -m pytest` |
+| Check lint and formatting | `make lint` | `uv run --locked ruff check .` followed by `uv run --locked ruff format --check .` |
+| Fix lint and format code | `make fix` | `uv run --locked ruff check --fix .` followed by `uv run --locked ruff format .` |
+| Build and start the API | `make up` | `docker compose up --build --detach --wait` |
+| Stop the API | `make down` | `docker compose down` |
 
 ## Contributing
 
