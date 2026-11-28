@@ -8,17 +8,10 @@ Build a Python API that serves a fictional profile from a reusable `Profile` mod
 
 ## Windows development
 
-Use PowerShell with Git for Windows and Docker Desktop. Install uv and, if you want the Make shortcuts, GNU Make. Open a new terminal after installing them so it picks up the updated PATH.
+For a fresh laptop, follow the [Windows setup guide](docs/windows-setup.md) to install the tools, sign in to GitHub, clone the repository, and open it in VS Code. With the tools installed, create the local environment from the repository root:
 
 ```powershell
-winget install --id astral-sh.uv --exact
-winget install --id ezwinports.make --exact
-```
-
-From the repository root, install the pinned Python and create the local environment. In VS Code, select `.venv\Scripts\python.exe` as the Python interpreter.
-
-```powershell
-uv python install 3.15.2
+uv python install
 uv sync --locked
 ```
 
