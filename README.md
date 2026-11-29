@@ -2,6 +2,8 @@
 
 AskCV is an interactive résumé and portfolio. The first version will display a candidate profile and let visitors ask questions about the experience, skills, and projects shown there.
 
+See the [product vision](docs/product-vision.md) for the owner and visitor journeys, delivery milestones, and implementation epics.
+
 ## First milestone
 
 Build a Python API that serves a fictional profile from a reusable `Profile` model. Use it to render a simple profile page. PDF import and résumé Q&A are later milestones.
