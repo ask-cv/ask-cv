@@ -1,0 +1,11 @@
+title: AskCV
+description: Project documentation
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-relative-links
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default

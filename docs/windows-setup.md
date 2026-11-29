@@ -1,3 +1,7 @@
+---
+title: AskCV setup on Windows
+---
+
 # AskCV setup on Windows
 
 Before starting, accept your GitHub organization invitation and check that you can open the [AskCV board](https://github.com/orgs/ask-cv/projects/1/views/1). Your account needs Write access to the repository and board.
@@ -70,7 +74,7 @@ curl.exe -i http://127.0.0.1:8000/health
 make down
 ```
 
-Look for a healthy `api` container and an HTTP `200` response with `{"status":"ok"}`. `make down` stops the app. The [README](../README.md) lists the equivalent commands and how to change the host port if `8000` is busy.
+Look for a healthy `api` container and an HTTP `200` response with `{"status":"ok"}`. `make down` stops the app. The [README](https://github.com/ask-cv/ask-cv#run-the-api-with-docker-compose) lists the equivalent commands and how to change the host port if `8000` is busy.
 
 Verify that you can push a feature branch. Run these from your fresh checkout:
 
