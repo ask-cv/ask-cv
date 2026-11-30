@@ -42,3 +42,7 @@ The endpoint responds with `{"status":"ok"}`. The API docs are available at <htt
 4. Request a review, address feedback, and merge after approval and passing checks.
 
 Use fictional profile data in examples, tests, and screenshots. Keep local configuration in `.env`. If configuration is needed, document the variable names in `.env.example` with placeholder values.
+
+## Deployment and releases
+
+See the [deployment and release guide](docs/deployment.md) for GitHub Pages setup, manual deployments from `main`, and milestone releases with generated PR notes.
