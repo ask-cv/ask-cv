@@ -1,9 +1,28 @@
-from fastapi import FastAPI
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 
 from app.models import Profile
 from app.sample_profile import SAMPLE_PROFILE
 
 app = FastAPI(title="AskCV")
+templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
+
+
+@app.get("/", response_class=HTMLResponse)
+def profile_page(request: Request) -> HTMLResponse:
+    template = "profile.html"
+    if request.headers.get("HX-Request") == "true":
+        template = "_profile.html"
+
+    return templates.TemplateResponse(
+        request=request,
+        name=template,
+        context={"profile": get_profile()},
+        headers={"Vary": "HX-Request"},
+    )
 
 
 @app.get("/health")
