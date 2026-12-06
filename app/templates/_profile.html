@@ -1,0 +1,22 @@
+<article id="profile">
+    <h1>{{ profile.name }}</h1>
+    <p>{{ profile.summary }}</p>
+
+    <section>
+        <h2>Skills</h2>
+        <ul>
+            {% for skill in profile.skills %}
+            <li>{{ skill }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section>
+        <h2>Projects</h2>
+        <ul>
+            {% for project in profile.projects %}
+            <li>{{ project }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+</article>

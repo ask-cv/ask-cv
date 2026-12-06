@@ -28,6 +28,11 @@ curl.exe -fsS http://127.0.0.1:8000/health
 
 The endpoint responds with `{"status":"ok"}`. The API docs are available at <http://127.0.0.1:8000/docs>. To change the host port, copy `.env.example` to `.env`, edit `ASKCV_PORT`, and use that port when making requests.
 
+Open <http://127.0.0.1:8000/> to view the sample profile and
+<http://127.0.0.1:8000/profile> to compare the same data as JSON. The page
+uses Jinja2 on the server. **Refresh profile** uses HTMX from jsDelivr
+to update the profile in place. If the script is unavailable, the link reloads the page.
+
 | Task | GNU Make | Direct PowerShell command |
 | --- | --- | --- |
 | Run tests | `make test` | `uv run --locked python -m pytest` |
