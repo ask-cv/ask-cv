@@ -1,6 +1,9 @@
 services:
   api:
     build: .
+    environment:
+      ASKCV_OWNER_USERNAME: ${ASKCV_OWNER_USERNAME:-}
+      ASKCV_OWNER_PASSWORD_HASH: ${ASKCV_OWNER_PASSWORD_HASH:-}
     volumes:
       - askcv-data:/data
     ports:

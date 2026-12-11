@@ -41,6 +41,40 @@ to update the profile in place. If the script is unavailable, the link reloads t
 | Build and start the API | `make up` | `docker compose up --build --detach --wait` |
 | Stop the API | `make down` | `docker compose down` |
 
+### Configure owner sign-in locally
+
+Public pages work without credentials. Sign-in stays disabled until you set
+both owner variables. With `uv sync --locked` complete, generate an Argon2id
+hash in a terminal. The password prompt hides your input.
+
+```powershell
+uv run --locked python -c "from getpass import getpass; from pwdlib import PasswordHash; print(PasswordHash.recommended().hash(getpass('Owner password: ')))"
+```
+
+Create `.env` from `.env.example` if it does not already exist. Choose a
+username and paste the **entire** printed hash between single quotes so
+Docker Compose preserves the dollar signs. Keep real values out of Git.
+
+```dotenv
+ASKCV_OWNER_USERNAME=<your-username>
+ASKCV_OWNER_PASSWORD_HASH='<generated-argon2id-hash>'
+```
+
+Run `make up` after changing these values. Open <http://127.0.0.1:8000/admin>
+and enter your username and the original password. Refresh the dashboard,
+select **Sign out**, then open the same URL again to confirm it asks you
+to sign in. The public profile at `/` stays available throughout.
+
+The default single Uvicorn process holds one active session in memory.
+It expires after eight hours, on sign-out, on a new sign-in, or on restart.
+Multiple workers would require shared session storage. Use HTTPS outside
+local development so the session cookie is marked Secure.
+
+For future owner API routes and form submissions, add
+`dependencies=[Depends(require_owner)]` to the route decorator, importing
+`require_owner` from `app.auth`. Missing or expired sessions return HTTP 401.
+The HTML dashboard redirects guests to the sign-in page.
+
 ## Contributing
 
 1. Pick a GitHub issue and create a branch from `main`.

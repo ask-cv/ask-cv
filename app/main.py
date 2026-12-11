@@ -7,19 +7,23 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
+from app.admin import router as admin_router
+from app.auth import OwnerSession
 from app.db import migrate
 from app.models import Profile
 from app.sample_profile import SAMPLE_PROFILE
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     database_path = Path(environ.get("ASKCV_DB_PATH", "local-data/askcv.sqlite3"))
     migrate(database_path)
+    app.state.owner_session = OwnerSession()
     yield
 
 
 app = FastAPI(title="AskCV", lifespan=lifespan)
+app.include_router(admin_router)
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 
 
