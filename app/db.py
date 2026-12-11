@@ -38,6 +38,7 @@ class DuplicateSlugError(ValueError):
 def create_profile(
     database_path: Path, slug: str, draft: ProfileDraft
 ) -> StoredProfile:
+    draft = ProfileDraft.model_validate(draft)
     profile = StoredProfile(id=uuid4(), slug=slug, draft=draft)
 
     try:
@@ -77,6 +78,7 @@ class ProfileNotFoundError(LookupError):
 
 
 def save_draft(database_path: Path, profile_id: UUID, draft: ProfileDraft) -> None:
+    draft = ProfileDraft.model_validate(draft)
     with closing(sqlite3.connect(database_path)) as connection, connection:
         result = connection.execute(
             "UPDATE profiles SET draft_json = ? WHERE id = ?",

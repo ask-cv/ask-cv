@@ -1,8 +1,6 @@
 services:
   api:
     build: .
-    environment:
-      ASKCV_DB_PATH: /data/askcv.sqlite3
     volumes:
       - askcv-data:/data
     ports:
