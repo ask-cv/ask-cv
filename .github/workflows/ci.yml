@@ -117,3 +117,24 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Verify published roadmap and documentation links
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          base="${SITE_URL%/}"
+          check_site() {
+            for page in "" deployment.html; do
+              curl -fsSL --max-time 15 "$base/$page" -o "$RUNNER_TEMP/guide.html" || return 1
+              grep -Eq 'href="(\./|/ask-cv/)?roadmap/"' "$RUNNER_TEMP/guide.html" || return 1
+            done
+            curl -fsSL --max-time 15 "$base/roadmap/" -o "$RUNNER_TEMP/roadmap.html" || return 1
+            grep -Fq 'id="snapshot"' "$RUNNER_TEMP/roadmap.html"
+          }
+          # Allow the Pages CDN to refresh both the guides and the standalone page.
+          for attempt in {1..6}; do
+            if check_site; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::Could not verify the published roadmap at $base/roadmap/"
+          exit 1
