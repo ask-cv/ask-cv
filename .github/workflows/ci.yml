@@ -89,6 +89,11 @@ jobs:
           test -s _site/index.html
           test -s _site/windows-setup.html
           test -s _site/deployment.html
+          test -s _site/roadmap/index.html
+          cmp docs/roadmap/index.html _site/roadmap/index.html
+          for page in index deployment; do
+            grep -Eq 'href="(\./|/ask-cv/)?roadmap/"' "_site/$page.html"
+          done
           grep -Eq 'href="([^"]*/)?windows-setup\.html"' _site/index.html
           grep -Eq 'href="([^"]*/)?deployment\.html"' _site/index.html
 

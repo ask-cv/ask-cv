@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AskCV · Engineering roadmap</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--mut:#52686c;--bg:#f5f6f1;--line:#d9e1dd;--a:#5842a3;--b:#006956;--m:#92490c;--t:#fff;--soft:#eef1ef;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.52 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.17;letter-spacing:-.035em}
+h1{font-size:clamp(30px,4vw,46px);font-weight:650}
+h2{font-size:24px}
+h3{font-size:19px}
+a{color:var(--b);text-underline-offset:3px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0;text-align:left}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e79220;outline-offset:3px}
+.wrap{width:min(1140px,93%);margin:auto}
+.flex,.between,.actions,nav,.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.actions{gap:8px}
+header{background:#102f32;color:#f6faf6}
+.mast{padding:20px 0;border-bottom:1px solid #345154}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:650;letter-spacing:-.5px}
+.brand svg{width:32px}
+.tag,.eyebrow,.id{font:600 11px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tag{color:#c8e3db;font-size:10px;border:1px solid #537270;border-radius:4px;padding:4px 8px}
+header a,header button{color:#def6ed;font-size:14px;text-decoration:none}
+header a:hover,header button:hover{text-decoration:underline}
+.save{border:1px solid #73968d;border-radius:7px;padding:7px 12px}
+.hero{padding:27px 0 30px}
+.hero p{color:#bcdbd3;margin-top:10px}
+.hero .eyebrow{color:#9ce8c5;margin-bottom:10px}
+nav{gap:0 24px}
+nav button{font-size:14px;padding:13px 0;color:#bdcecb;font-weight:550;border-bottom:3px solid transparent}
+nav button[aria-current=true]{color:#acffcf;border-color:#88edb6}
+main{padding:26px 0 24px;min-height:450px}
+footer{padding:16px 0 36px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.columns>*{min-width:0}
+.card,.task,.stage,.note,.group{background:var(--t);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card{position:relative;overflow:hidden}
+.service{--tone:var(--a);--wash:#f0ecfb}
+.cloud{--tone:var(--b);--wash:#e2f4eb}
+.joint{--tone:var(--m);--wash:#fff0d8}
+.eyebrow{color:var(--tone,var(--mut))}
+.muted,.small,small{color:var(--mut)}
+.small,small{font-size:13px}
+.card h2{margin:16px 0 8px}
+.card p{margin:8px 0 18px}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--tone)}
+.primary,.light,select,.jump{display:inline-flex;justify-content:center;align-items:center;gap:8px;border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);background:white}
+.primary{background:var(--tone,var(--b));color:white;border-color:transparent}
+.primary:hover{filter:brightness(1.14)}
+.light:hover,select:hover,.jump:hover{border-color:var(--ink)}
+button:disabled{cursor:default;opacity:.6}
+.section{margin:30px 0 15px}
+.lead{margin-top:7px;color:var(--mut);max-width:80ch}
+.pill,.id{display:inline-block;background:var(--wash,#eff2ef);color:var(--tone,var(--ink));padding:4px 8px;border-radius:5px}
+.pill{font-weight:600;font-size:12px}
+.ready{color:#126248;background:#e2f4eb}
+.blocked{color:#73501e;background:#faf0df}
+.done{color:#394f62;background:#e9eff5}
+.route{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+.stage{padding:15px 18px;border-radius:10px}
+.stage h3{font-size:16px;margin-bottom:9px;letter-spacing:-.012em}
+.stage.joint{grid-column:1/-1;background:#fff9ef;border-color:#e9d3ad;text-align:center}
+.stage.joint .actions{justify-content:center}
+.stage .id{border:1px solid transparent;font-size:12px;letter-spacing:0;text-transform:none}
+.stage .id:hover{border-color:var(--tone)}
+.stage p{margin-top:7px}
+.stem{height:23px;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.fork{grid-column:1/-1;height:32px;width:100%;display:block;color:#809792}
+.turn{transform:rotate(180deg)}
+.note{background:#eaf1ed;margin-top:18px;padding:15px 18px}
+.note p{margin-top:6px}
+.note a{font-weight:600}
+.group{padding:0;overflow:hidden;margin:16px 0}
+.group>h3{font-size:15px;letter-spacing:0;background:var(--wash,#eef1ed);padding:11px 18px;color:var(--tone,var(--ink))}
+.task{display:grid;grid-template-columns:53px minmax(0,1fr) auto 16px;align-items:center;width:100%;gap:14px;padding:14px 18px;border:0;border-top:1px solid var(--line);border-radius:0}
+.task:focus-visible{outline-offset:-3px}
+.task:hover{background:#f5f9f7}
+.task b{display:block}
+.task small{display:block;margin-top:3px}
+.task .id{text-align:center}
+.right{text-align:right}
+.task .pill{white-space:nowrap}
+.arrow{font-size:20px;color:var(--mut)}
+dialog{padding:0;color:inherit;width:min(565px,96%);max-height:90vh;border:0;border-radius:18px;box-shadow:0 24px 90px #102f3240}
+dialog::backdrop{background:#0f252a99;backdrop-filter:blur(3px)}
+.sheet{padding:24px}
+.sheet h2{margin:15px 0 9px}
+.sheet h3,.card h3{margin:19px 0 8px;font-size:16px;letter-spacing:-.01em}
+.sheet ul,.card ul{padding-left:20px;margin:7px 0}
+.sheet li+li,.card li+li{margin-top:7px}
+.sheet .actions{margin-top:10px}
+.jump{font-size:13px;justify-content:flex-start;padding:6px 10px}
+.finish{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.close{font-size:20px;line-height:1;background:#eff1ed;border-radius:50%;width:34px;height:34px;text-align:center}
+.panel{margin-top:18px;padding:21px;background:#111c26;color:#f4f8ff;border-radius:15px;--mut:#b7c7d3;--line:#344457}
+.panel button{padding:7px 12px;border-radius:6px;border:1px solid #4c6173;font-size:13px}
+.panel button[aria-pressed=true]{color:#14232a;background:#a7efd2}
+.panel h3{letter-spacing:0;font-size:16px}
+.panel .eyebrow{color:#a7efd2}
+.panel .columns{gap:12px;margin-top:14px}
+.graph{background:#192937;border:1px solid var(--line);padding:15px;border-radius:9px}
+.stat{font-size:27px;font-weight:600;font-variant-numeric:tabular-nums}
+.graph svg{width:100%;display:block;margin:5px 0}
+.graph code{display:block;white-space:normal;overflow-wrap:anywhere;color:#b3f8e0;font-size:12px;margin:10px 0;line-height:1.7}
+.bar{height:9px;margin:4px 0 10px;background:#34475a;border-radius:2px}
+.bar i{display:block;height:100%;border-radius:2px}
+.graph .small{font-size:12px}
+.pipeline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:17px;font-size:13px}
+.pipeline span{background:#294052;padding:6px 9px;border-radius:6px}
+.sources{display:flex;flex-wrap:wrap;gap:8px 17px;margin-top:12px;font-size:14px}
+.cost{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:18px;border-bottom:1px solid var(--line);padding:13px 0}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:710px){.columns{grid-template-columns:1fr;gap:12px}
+.route{column-gap:8px}
+.stage{padding:12px}
+.stage .actions{gap:5px}
+.stage .id{padding:5px}
+.card,.sheet,.panel{padding:16px}
+.task{padding:12px 10px;grid-template-columns:45px minmax(0,1fr) auto;gap:8px}
+.task .arrow{display:none}
+.task .right{grid-column:2/-1;display:flex;align-items:center;gap:7px}
+.task small{margin:0}
+.task .id{padding:4px}
+.hero{padding:20px 0}
+.tag{display:none}
+nav{gap:0 15px}
+nav button{padding:9px 0;font-size:13px}
+.mast{padding:13px 0}
+.mast .actions{gap:10px}
+.cost{grid-template-columns:1fr;gap:4px}
+.graph{padding:11px}
+.stage h3{font-size:15px}
+.stage .small{font-size:12px}
+}
+@media print{header{background:white;color:#122}
+header *{color:inherit!important}
+.mast .actions,nav,footer button,select,.primary,.light,.arrow,dialog{display:none!important}
+.card,.task,.graph,.stage{break-inside:avoid}
+.group{overflow:visible}
+.panel{print-color-adjust:exact}
+.wrap{width:100%}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="mast between"><div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M8 7v9q0 5 6 5h6q6 0 6-6V7M8 15v13" fill="none" stroke="#9ff1cc" stroke-width="2.5"/><g fill="#9ff1cc"><circle cx="8" cy="7" r="4"/><circle cx="26" cy="7" r="4"/><circle cx="8" cy="27" r="4"/></g></svg>AskCV <span class="tag">Proposal</span></div>
+<div class="actions"><a href="https://ask-cv.github.io/ask-cv/" target="_blank" rel="noopener">Documentation ↗</a><button class="save" id="save">Save a copy ↓</button></div></div>
+<div class="hero"><div class="eyebrow">Engineering roadmap &nbsp; / &nbsp; Planning snapshot</div><h1 id="heading">Two paths to a shared release</h1><p id="subtitle">Build the service locally. Learn cloud operations independently. Meet for a release rehearsal.</p></div>
+<nav aria-label="Roadmap sections" id="tabs"></nav>
+</div>
+</header>
+<main id="page" class="wrap"></main>
+<footer class="wrap between"><span id="storage"></span><button id="print" class="light">Print this view</button></footer>
+<dialog id="detail" aria-labelledby="detailtitle"></dialog>
+<noscript>This offline roadmap needs JavaScript enabled. No network connection is required.</noscript>
+<script type="application/json" id="snapshot">{"done":[],"key":"base"}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const repo='https://github.com/ask-cv/ask-cv/';
+const proposals={host:'Hosting',limits:'Chat limits',cd:'Delivery',tf:'Terraform',k8s:'Kubernetes'};
+const url=n=>repo+'issues/'+n;
+const link=(u,t)=>'<a href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a>';
+// Each prerequisite is a task ID. Keep IDs stable so saved progress survives updates.
+const tasks=[],by=Object.create(null);
+function add(id,owner,phase,title,deps,hours,steps,test,source='',cost='No new cloud spend',place='service'){
+const item={id,owner,phase,title,needs:deps?deps.split(' '):[],hours,steps:steps.split('|'),test,source,cost,place};
+tasks.push(item);by[id]=item
+}
+const S=(id,phase,name,deps,h,work,test)=>add('#'+id,'service',phase,name,deps,h,work,test,id);
+const C=(id,phase,name,deps,h,work,test,source,cost,place='infra')=>add(id,'cloud',phase,name,deps,h,work,test,source,cost,place);
+const own={service:'Service engineer',cloud:'Cloud & observability lead',joint:'Both engineers'};
+const places={service:'ask-cv · application',infra:'ask-cv-infra · proposed',both:'Both repositories · integration'};
+const pub='01 / Owner and publication', chat='02 / Grounded chat',pdf='03 / Optional PDF import';
+S(17,pub,'Sign in as the owner','','4–8','First PR: write a test for an anonymous request to a protected route.|Add local placeholder credentials, sign-in and sign-out. Keep examples fictional.|Review the session flow together. Explain what the server checks on each request.','A bad password fails. A valid session opens a protected page. Signing out removes access while visitors can still read public content.');
+S(18,pub,'Create, validate and save private drafts','#17','6–10','Reuse completed SQLite storage #16. Add owner-only list, create, read and update operations.|Keep stable entry IDs and reject invalid edits. Agree how a stale edit is handled.','Reload two CVs. An invalid or anonymous update leaves both unchanged.');
+S(38,pub,'Upgrade the SQLite schema safely','','6–10','Pair on Alembic after the first small PR. Test fresh and populated version 1 databases.|Back up and restore two fictional drafts. Stop on an unfamiliar schema.|Record one upgrade command for local, Compose and CI use.','Re-run the upgrade without changing IDs or content. Recover a populated copy. This can run alongside sign-in.');
+S(19,pub,'Publish or withdraw one snapshot','#18 #38','6–10','Keep a versioned snapshot distinct from the editable draft. Publish atomically.|Serve identical HTML and JSON at /cv/{slug} and /api/profiles/{slug}. Use stable entry anchors.','A private edit stays private. Republish exposes it. Withdrawal gives two 404s and leaves the second CV intact.');
+S(20,pub,'Build the editor and preview','#18 #19','8–14','Create an owner list, form, preview and publication controls in FastAPI.|Record which skills belong to each project. Preserve IDs on edits and display errors.','A second browser sees exactly what the owner chose to publish. Demonstrate this with cloud access disabled.');
+S(21,chat,'Find evidence in the selected publication','#19','4–7','Look up entries by publication and stable ID. Match skills on individual projects.|Use two fictional profiles with overlapping skills and a newer private edit.','Only the matching published project supplies a citation. A summary skill cannot prove a project used it.');
+S(22,chat,'Build a bounded model loop','#21','7–12','Use Pydantic AI with a fake model in CI. Validate lookup arguments and final references.|Bound model calls and elapsed time. Handle missing evidence.','Reject invented citations, stop a repeated tool call and handle a timeout without a provider key.');
+S(23,chat,'Handle questions and follow-ups','#22 #19','6–10','Bind short-lived conversation tokens to visitor, CV and version.|Expose POST /api/profiles/{slug}/chat. Handle provider timeouts.','Two visitors stay isolated. Republish starts fresh. Withdrawal disables the conversation.');
+S(24,chat,'Show answers and citations','#23','5–9','Build the conversation view with pending, retry and error states. Render answers safely.|Keep the underlying profile accessible during failure.','Follow a citation, ask a follow-up and retry after a simulated timeout.');
+S(25,chat,'Check answers against fictional CVs','#23','4–8','Write expected claims and evidence for supported, ambiguous, missing and cross-profile questions.|Run deterministic cases by default. Make paid evaluation opt-in.','An invented qualification or wrong citation fails the rubric.');
+S(26,pdf,'Extract text from an owner upload','#17','4–8','Limit file type and size. Use fictional documents. Keep content out of logs.|Handle scans, unreadable input and anonymous access.','A valid file yields text. A scan has a clear manual-entry fallback.');
+S(27,pdf,'Turn extracted text into a draft','#26 #18','5–10','Map supported fields through the existing private draft API. Allocate IDs once.|Leave missing fields empty and preserve existing CVs.','A new draft loads privately. Failed imports change no existing publication.');
+S(28,pdf,'Review imported fields in the editor','#27 #20','4–7','Reuse the editor to correct fields and preview before publishing.','A corrected import stays private until the owner explicitly publishes it.');
+const lab='01 / First cloud deployment',obs='02 / Logs, metrics and traces',ship='03 / Delivery and infrastructure',live='04 / Persistent hosting',scale='05 / Kubernetes labs';
+const use='Metered sandbox. Check regional prices, delete idle resources and review the bill.',free='Local only · $0 cloud',meter='Grafana Cloud usage, ingestion and egress may be billable. Check quotas and retention.';
+C('C1',lab,'Plan a disposable GCP sandbox','','1–2','Write down a spending ceiling, region, expiry time and cleanup checklist. Start on paper.|After approval, isolate the lab in a GCP project. Separate the deployer, runtime identity and viewer. Configure billing alerts.|Record how to remove services, registry images, secrets and the project. Use fictional profiles only.','Explain who can deploy and invoke the service. Verify an empty inventory and a teardown owner before the first deployment. Alerts alone do not cap charges.','host','Planning is free. Agree the lab budget before enabling billing.');
+C('C2',lab,'Deploy the existing image privately','C1','3–5','Build the current Dockerfile for the target architecture. Push one version to Artifact Registry and capture its digest.|Deploy that digest on Cloud Run with port 8000, zero minimum instances and restricted invocation. Keep local SQLite disposable.|Try an anonymous call and then use the authenticated Cloud Run proxy. Find the request in cloud logs.','Anonymous access is denied. Authorized /health and /profile return the expected fictional responses. No owner or chat work is required.','host',use);
+C('C3',lab,'Diagnose a failed revision and roll back','C2','2–4','In the sandbox, use a wrong port on a test revision. Find the startup error and verify the serving revision.|Deploy a second healthy revision. Switch traffic back and verify the digest.|Delete unused resources, check the inventory and save the runbook. Recreate the sandbox for later exercises.','Recover the known good response and explain which storage would disappear when the container stops.','cd',use);
+C('#29',obs,'Correlate requests with structured logs','','3–5','Own a small application PR under #15. Agree with the service engineer on a request ID header and JSON fields.|Log route template, status, outcome and duration on success and failure. Omit CV text, prompts, tokens and credentials.','Locate a failed request by its response ID. Confirm a distinctive fictional marker is absent from all logs.',29,free,'service');
+C('O1',obs,'Run a local OpenTelemetry pipeline','','3–5','Start the Grafana LGTM development stack separately. Keep the default app startup unchanged.|Send synthetic telemetry through the OpenTelemetry Collector using OTLP. Inspect metrics in Mimir, traces in Tempo and logs in Loki.','Find one synthetic signal of each type in Grafana. Stop the stack and confirm the app still starts.',15,free);
+C('O2',obs,'Build the first API dashboard','#29 O1','4–7','As the HTTP portion of #30, instrument FastAPI behind an opt-in switch. Add request counts and a duration histogram. Export through OTLP.|Use bounded labels such as route template, method and status class. Put IDs in logs and traces only.|Version a Grafana dashboard with request rate, 5xx ratio, p95 duration and a link to logs.','Generate normal and failing requests. Charts change as expected and the app works when the Collector is down. Leave #30 open for the remaining features.',30,free,'both');
+C('O3',obs,'Send sandbox telemetry to Grafana Cloud','O2 C2','3–6','Choose the hosted region and check quotas. Configure a scoped server-side write credential and an authenticated OTLP export path.|Export only sanitized sandbox data. Bound volume and retention. Provision the dashboard against the hosted data sources.|Disable export and revoke the test credential after the exercise.','Find a cloud request by its ID in Grafana. Compare it to the provider log and verify no raw content was exported.',15,meter,'both');
+C('O4',obs,'Rehearse an alert and recovery','O2','2–4','Create a sustained error rule with a minimum request count. Distinguish low traffic from missing telemetry.|Generate synthetic failures locally. Inspect the alert state and document the checks and recovery. Use a test receiver only.','The rule fires during the drill and clears on recovery. Explain how to find the likely cause from a dashboard.',15,free);
+C('#31',obs,'Trace a chat timeout end to end','#29 #23','4–8','Add spans for request, evidence lookup and model calls. Correlate logs using request and trace IDs.|Use a fake model timeout. Exclude prompts, completions and tool payloads.','Start from the response ID and locate the slow span. Show that a marker message never appears in the export.',31,free,'service');
+C('#30',obs,'Complete import and model metrics','#29 #23 #27 O2','4–7','Complete the remaining #30 scope. Add import outcomes, model calls, latency, failures and available token counts.|Document local inspection and extend the dashboard without raw paths or unbounded labels.','Generate a failed import and a model retry. Reconcile counts and verify no submitted content appears. PDF work gates only the full issue.',30,free,'both');
+C('O5',obs,'Connect Grafana charts to chat traces','#31 O2','3–6','Correlate slow requests in Grafana with Loki logs and Tempo traces. Add model timeout and lookup panels.|Run the fake timeout drill. Document the path from a slow chart to the failing call.','A second person can locate the bottleneck without viewing a prompt. Transfer the dashboard to the hosted stack after O3.',15,free);
+C('D1',ship,'Deliver a tested digest with GitHub Actions','C3','5–9','Define a release contract for image digest, commit and schema version. Reuse CI and the existing release tag convention.|Use a trusted workflow with short-lived OIDC credentials. Test the same image in a private sandbox before manual promotion.|Exercise a failed smoke test, rollback and registry cleanup. Keep Pages independent.','Trace a running digest back to passing CI. A broken image fails before promotion and an untrusted PR cannot deploy.','cd',use,'both');
+C('T1',ship,'Recreate the lab with Terraform','C3','6–12','Codify only the tested resources. Isolate the sandbox and protect state, secrets and plan artifacts.|Apply, check for no changes, introduce benign drift and inspect the plan. Destroy the copy.','A second plan is clean. No sandbox disks, reserved addresses or services remain after teardown.','tf',use);
+C('#39',live,'Decide where durable CVs will live','','2–4','Record expected writes, recovery needs and who operates backups. Compare one VM with a durable disk against Cloud Run with external persistence.|Keep SQLite for one writer if that meets the requirements. Price an external database before choosing it. Document triggers for revisiting the decision.','Both agree on one topology and backup target. A switch to PostgreSQL requires a separate migration proposal.',39,'Decision only · $0','service');
+C('H1',live,'Restore a durable single-instance host','#39 #38 C1','8–14','Assume a single Docker host with persistent SQLite. If #39 selects a new database, pause this branch and scope migration first.|Check writable /data for UID 10001, HTTPS, restricted owner access, secret injection and log redaction. Keep Pages separate.|Use a consistent SQLite backup and restore it off-host. Verify two fictional profiles after restart and redeploy.','A second operator restores the data on a fresh target, checks IDs and reports recovery time and lost writes.','host','Allow roughly $7–15/month for a small host as a planning placeholder, plus backup, domain and transfer. Price GCP separately.');
+C('D2',ship,'Rehearse delivery on the durable target','D1 H1 M1','5–9','Adapt the tested workflow to the selected host. Back up before migrations and serialize releases for a single writer.|Smoke-test published HTML and JSON. Record the previous compatible digest and manual recovery path.','Roll back a broken app version. Stop and escalate on schema incompatibility instead of overwriting data.','cd','Existing host plus runner time, registry and backup storage.');
+C('K1',scale,'Roll back a local Kubernetes deployment','','6–10','Use kind or k3d with the existing image. Define one Deployment, Service, resource limits and probes.|Use disposable storage. Break readiness, inspect events and logs, undo the rollout and delete the cluster.','Explain why scaling independent SQLite writers would diverge. Verify cleanup and ordinary Compose startup.','k8s',free);
+C('K2',scale,'Optional GKE identity exercise','K1 C1','6–12','Proceed only with a specific cloud identity question and separate budget approval. Time-box an isolated cluster.|Compare workload identity to the local lab. Rehearse a rollout and recovery. Use port forwarding to avoid an unnecessary public load balancer.|Delete the cluster, disks, IPs and ancillary resources. Check billing afterwards.','Show what GKE taught beyond kind and confirm no billable lab resources were left behind.','k8s','$0.10 per cluster-hour before credits plus compute, network and storage. Verify current rates.');
+const J=(id,title,deps,h,work,test,source,cost)=>add(id,'joint','Shared decisions and demos',title,deps,h,work,test,source,cost,'both');
+J('M1','Rehearse the first hosted publication','#20 H1 #29','3–5','Use a private test audience first. The service engineer publishes one fictional CV and makes a private edit.|The cloud lead redeploys and checks logs. Verify both routes, draft isolation and withdrawal together.|Review HTTPS, session protection, login limits, backup restore, approved content and costs before any public access.','The correct snapshot survives a restart, withdrawal returns 404, and local editing still works with the cloud off. Chat, Kubernetes and CD are independent.','host','Uses the selected host.');
+J('B1','Bound public AI spending','#23 #29','6–10','Service engineer owns server-side checks. Cloud lead owns allowance, usage reporting and the off switch.|Cap request size, concurrency and retries. Reserve budget across visitors before calls. Persist the allowance across restarts.|Simulate simultaneous requests, loss of accounting and a provider outage with a fake model.','Over-budget requests trigger zero provider calls. The résumé stays readable. Test restoration after a controlled reset.','limits','Fake calls cost $0. Reprice all model rounds and retries before enabling live use.');
+J('M2','Rehearse public chat safely','M1 #24 #25 B1 #31','2–4','Verify evidence links and a follow-up. Test two visitors and an unpublished profile.|Simulate a provider timeout, diagnose it by request ID and disable chat. Agree on permitted content, provider and spend before activation.','Both can recover the feature without disrupting profile reads. A live release remains a separate decision.','limits','Hosting plus usage. A fake provider is sufficient for the rehearsal.');
+// The roadmap is static. Only completion state is stored in the reader's browser.
+const views={
+home:['Overview','Two paths to a shared release','Build the service locally. Learn cloud operations independently. Meet for a release rehearsal.'],
+service:['Service','The application backlog','Own the FastAPI service from the first test through publication and chat. All core work runs locally.'],
+cloud:['Cloud & observability','The cloud learning backlog','Start with a private deployment. Build out telemetry, repeatable delivery and recovery in parallel.'],
+joint:['Together','Release rehearsals','Agree on the interface and prove recovery together. Public access is a separate decision.'],
+graf:['Grafana preview','Find the slow request','A synthetic exercise in signals, dashboards and trace diagnosis. No connection to live data.'],
+repos:['Repos & costs','One board, two repositories','Proposed ownership, release handoff and budget notes. The infrastructure repository is a proposal.']};
+const snap=JSON.parse($('snapshot').textContent),key='askcv-roadmap-v1-'+snap.key;
+let done=new Set(snap.done),saved=true,view='home',filter='all',incident=true,historyStack=[];
+try{const prior=localStorage.getItem(key);if(prior)done=new Set(JSON.parse(prior).filter(i=>by[i]))}catch{saved=false}
+const waiting=t=>t.needs.filter(i=>!done.has(i));
+const state=t=>done.has(t.id)?'done':waiting(t).length?'blocked':'ready';
+const status=t=>'<span class="pill '+state(t)+'">'+({ready:'Ready',done:'Done',blocked:'Waiting'})[state(t)]+'</span>';
+const next=t=>tasks.filter(z=>z.needs.includes(t.id));
+const badge=t=>'<span class="id">'+t.id+'</span>';
+const ref=t=>t.id.startsWith('#')?link(url(t.source),'Issue '+t.id):proposals[t.source]?proposals[t.source]+' proposal':link(url(t.source),'Related #'+t.source);
+const tag=i=>'<button class="id '+by[i].owner+'" data-task="'+i+'">'+(done.has(i)?'✓ ':'')+i+' '+short[i]+'</button>';
+const short={'#17':'Sign-in','#18':'Drafts','#38':'Migrations','#19':'Publish','#20':'Editor','#21':'Evidence','#22':'Loop','#23':'Chat API','#24':'UI','#25':'Evaluation','#26':'PDF','#27':'Mapping','#28':'Review','#29':'Logs','#30':'Metrics','#31':'Traces','#39':'Storage','C1':'Sandbox','C2':'Deploy','C3':'Recover','D1':'CI/CD','D2':'Host CD','T1':'Terraform','K1':'kind','K2':'GKE','O1':'OTel','O2':'API dashboard','O3':'Hosted Grafana','O4':'Alerts','O5':'Trace drill','H1':'Restore','M1':'Hosted CV','B1':'Limits','M2':'Chat drill'};
+function stage(w,title,ids,sub=''){return '<div class="stage '+w+'"><h3>'+title+'</h3><div class="actions">'+ids.split(' ').map(tag).join('')+'</div>'+(sub?'<p class="small">'+sub+'</p>':'')+'</div>'}
+const fork='<svg class="fork" aria-hidden="true" viewBox="0 0 100 32" preserveAspectRatio="none"><path d="M25 0V15H75V0M50 15V32" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
+const down='<div class="stem">↓</div><div class="stem">↓</div>';
+function start(w){
+const list=tasks.filter(t=>t.owner===w),t=list.find(t=>state(t)==='ready'),n=list.filter(t=>done.has(t.id)).length;
+return '<article class="card '+w+'"><div class="between"><span class="eyebrow">'+own[w]+'</span><span class="small">'+n+' / '+list.length+' done</span></div><h2>'+(t?t.id+' · '+t.title:n===list.length?'Track complete':'Waiting on another track')+'</h2><p>'+(t?t.steps[0]:'Open the full list to review progress and blockers.')+'</p><div class="actions">'+(t?'<button class="primary" data-task="'+t.id+'">Open task · '+t.hours+'h →</button>':'')+'<button class="light" data-view="'+w+'">Full backlog</button></div></article>'
+}
+function home(){return '<div class="columns">'+start('service')+start('cloud')+'</div>'+
+'<div class="section"><h2>Where the work meets</h2><p class="lead">The main route assumes a single host with durable SQLite. Select any task for its prerequisites and next steps. # numbers are GitHub issues. Lettered IDs are planning tasks.</p></div>'+
+'<div class="route">'+stage('service','Service · local development','#17 #18 #38','Sign-in unlocks drafts. Schema work can start independently.')+
+stage('cloud','Cloud · isolated practice','C1 C2 C3','Deploy the existing sample. Diagnose a failed revision and roll back.')+down+
+stage('service','Private edits → public page','#19 #20','Publish one of two CVs. Keep later edits private.')+
+stage('cloud','Durable data and safe logs','#39 H1 #29','Use #38 for upgrades. Storage and logs can start before the sandbox.')+
+fork+stage('joint','First joint demo · after #20, H1 and #29','M1','Prove the published snapshot survives a redeploy. No paid model needed.')+
+'</div><div class="section"><h2>Independent branches</h2><p class="lead">Start each branch as soon as its inputs are ready. The first demo can happen while these are in progress.</p></div><div class="columns">'+
+stage('service','Chat · from #19','#21 #22 #23 #24 #25','After the chat API, UI and evaluation can proceed together.')+
+stage('cloud','Observability · start locally','#29 O1 O2 O3 O4 #31 O5 #30','First dashboard from HTTP alone. Chat traces need #23. Full metrics also need #27.')+
+stage('service','PDF import · optional from #17','#26 #27 #28','Use the normal draft and editor flow. This never blocks chat.')+
+stage('cloud','Delivery and labs','D1 T1 D2 K1 K2','D1 and T1 follow C3. Start K1 directly from the existing image. GKE is optional.')+'</div><div class="route" style="margin-top:18px">'+
+stage('joint','Second joint demo · hosted CV, evaluated chat, limits and traces','B1 M2','B1 can start after #23 and #29. M2 needs M1, #24, #25, B1 and #31.')+
+'</div><div class="note"><b>Already available</b><p>Docker Compose, CI, a fictional HTML and JSON profile, a health endpoint and SQLite drafts. Closed work includes #1–5, #11 and #16. Open epics &nbsp; '+[12,13,14,15].map(n=>link(url(n),'#'+n)).join(' · ')+'</p></div>'}
+function backlog(){
+const list=tasks.filter(t=>t.owner===view),visible=list.filter(t=>filter==='all'||state(t)===filter);
+const sections=[...new Set(visible.map(t=>t.phase))].sort();
+return '<div class="between"><div><b>'+list.filter(t=>state(t)==='ready').length+' ready</b> &nbsp; · &nbsp; '+list.filter(t=>state(t)==='blocked').length+' waiting &nbsp; · &nbsp; '+list.filter(t=>done.has(t.id)).length+' done</div><label class="small">Show &nbsp;<select id="filter">'+['all','ready','blocked','done'].map((s,j)=>'<option value="'+s+'" '+(s===filter?'selected':'')+'>'+['All tasks','Ready','Waiting','Done'][j]+'</option>').join('')+'</select></label></div>'+
+'<p class="lead small">Suggested order within each group. Open a task for its checklist, acceptance test and downstream tasks. Hours are estimates for hands-on learning. Cross-track prerequisites are included.</p>'+
+(sections.map(p=>'<section class="group '+view+'"><h3>'+p+'</h3>'+visible.filter(t=>t.phase===p).map(t=>'<button class="task" data-task="'+t.id+'">'+badge(t)+'<span><b>'+t.title+'</b><small>'+(waiting(t).length?'Needs '+waiting(t).join(' + '):next(t).length?'Feeds '+next(t).map(n=>n.id).join(', '):'Independent outcome')+'</small></span><span class="right">'+status(t)+'<small>'+t.hours+'h · '+(t.id.startsWith('#')?'Issue':'Proposed')+'</small></span><span class="arrow">›</span></button>').join('')+'</section>').join('')||'<p class="note">No tasks match this selection.</p>')+
+(view==='cloud'?'<div class="note">For the hosted telemetry exercise, open '+tag('O3')+' after the API dashboard and a working sandbox. <button class="light" data-view="graf">Explore the sample incident →</button></div>':'')
+}
+const jump=t=>'<button class="jump '+t.owner+'" data-task="'+t.id+'">'+badge(t)+' '+t.title+' · '+({ready:'ready',done:'done',blocked:'waiting'})[state(t)]+'</button>';
+function detail(id,push=true){
+if(push)historyStack.push(id);const t=by[id],d=$('detail');
+d.innerHTML='<div class="sheet '+t.owner+'"><div class="between"><div class="actions">'+(historyStack.length>1?'<button class="light" id="back">← Back</button>':'')+badge(t)+status(t)+'</div><button class="close" id="close" aria-label="Close">×</button></div>'+
+'<h2 id="detailtitle">'+t.title+'</h2><div class="small">'+own[t.owner]+' · '+t.hours+' hours · '+ref(t)+'</div><p class="small">'+places[t.place]+'</p>'+
+'<h3>Prerequisites</h3>'+(t.needs.length?'<div class="actions">'+t.needs.map(i=>jump(by[i])).join('')+'</div>':'<p>Start with the current project. No open task blocks this.</p>')+
+'<h3>Suggested steps</h3><ul>'+t.steps.map(s=>'<li>'+s+'</li>').join('')+'</ul><div class="note"><b>Done when</b><p>'+t.test+'</p></div><h3>Cost</h3><p>'+t.cost+'</p><h3>What this unlocks</h3><div class="actions">'+(next(t).map(jump).join('')||'End of this branch. Record the result and share the demo.')+'</div>'+
+'<div class="finish"><button id="toggle" class="primary" '+(state(t)==='blocked'?'disabled':'')+'>'+(done.has(id)?'Reopen task':state(t)==='blocked'?'Complete prerequisites first':'Mark done locally')+'</button><p class="small" style="margin-top:9px">Planning copy only. GitHub stays unchanged.</p></div></div>';
+if(!d.open)d.showModal();d.scrollTop=0;$('close').focus({preventScroll:true})
+}
+function toggle(){
+const id=historyStack.at(-1),t=by[id];if(!t||state(t)==='blocked')return;
+if(done.has(id)){const affected=new Set();function visit(t){for(const n of next(t))if(done.has(n.id)&&!affected.has(n.id)){affected.add(n.id);visit(n)}}visit(t);
+if(affected.size&&!confirm('Reopen dependent local tasks too? '+[...affected].join(', ')))return;
+for(const i of affected)done.delete(i);done.delete(id)}else done.add(id);
+try{localStorage.setItem(key,JSON.stringify([...done]));saved=true}catch{saved=false}render();detail(id,false)
+}
+function chart(title,unit,values,color,ceiling){
+const xy=values.map((v,i)=>[i*480/(values.length-1),100-v*94/ceiling].join(',')).join(' ');
+return '<div class="graph"><div class="between"><h3>'+title+'</h3><span class="stat" style="color:'+color+'">'+values.at(-1)+unit+'</span></div><svg viewBox="0 0 480 106" role="img" aria-label="'+title+' over fifteen minutes. Latest '+values.at(-1)+unit+'"><path d="M0 6H480M0 53H480M0 100H480" stroke="#385064" stroke-dasharray="4 4"/><polygon points="0,100 '+xy+' 480,100" fill="'+color+'" opacity=".12"/><polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+xy+'"/></svg><div class="between small"><span>10:00</span><span>0 – '+ceiling+unit+'</span><span>10:15</span></div></div>'
+}
+function graf(){
+const delay=incident?2140:180,fail=incident?8:0,color=incident?'#ffb476':'#83e9c5';
+const rows=[['POST /chat',0,delay,'#8fc1ff'],['Evidence lookup',5,35,'#b399ff'],['Model call',50,incident?2000:110,color]];
+return '<div class="between"><div><h2>Visitor chat</h2><p class="small">Illustrative Grafana panels · fictional data · 15 minutes</p></div>'+tag('O5')+'</div>'+
+'<section class="panel"><div class="between"><span class="eyebrow">Simulation &nbsp; / &nbsp; 100 requests per minute</span><div class="actions"><button data-sim="ok" aria-pressed="'+!incident+'">Healthy</button><button data-sim="fail" aria-pressed="'+incident+'">Model timeout</button></div></div>'+
+'<div class="columns">'+chart('p95 latency',' ms',[170,160,180,210,170,190,200,175,185,198,160,175,...(incident?[780,1590,2090,delay]:[165,160,175,delay])],'#86c9ff',2500)+
+chart('HTTP 5xx','%',[0,0,1,0,0,0,0,0,0,0,1,0,...(incident?[2,5,9,fail]:[0,0,0,fail])],color,10)+
+'<div class="graph"><div class="between"><h3>Tempo · sample trace</h3><span class="small">0 – '+delay+' ms</span></div><br>'+rows.map(([name,start,duration,col])=>'<div class="between small"><span>'+name+'</span><span>'+duration+' ms</span></div><div class="bar"><i style="background:'+col+';margin-left:'+100*start/delay+'%;width:'+100*duration/delay+'%"></i></div>').join('')+'</div>'+
+'<div class="graph"><h3>Loki · correlated log</h3><code>request_id=req_42 &nbsp; trace_id=7af…c2<br>route=/api/profiles/{slug}/chat<br>status='+(incident?'504 &nbsp; outcome=model_timeout':'200 &nbsp; outcome=ok')+'<br>duration_ms='+delay+'</code><p style="color:'+color+'">'+(incident?'The model call used 2 seconds. Evidence lookup took 35 ms. Check provider health before changing the database.':'All calls completed within the example budget. Verify the alert clears after the recovery window.')+'</p></div></div>'+
+'<div class="pipeline"><span>FastAPI + OTel</span> → <span>OTLP collector</span> → <span>Mimir · Loki · Tempo</span> → <span>Grafana</span></div></section>'+
+'<div class="columns section">'+stage('cloud','1 · Instrument the service','#29 O1 O2','OpenTelemetry (OTel) records request timings, logs and traces. OTLP transports them. A Collector routes signals to storage. Keep this optional in local development.')+
+stage('cloud','2 · Read the dashboard','O2 O4','Use Prometheus-compatible metrics in Mimir for throughput, error ratio and p95 latency. In this example, 95% of requests finish within the displayed time.')+
+stage('cloud','3 · Explain the incident','#31 O5','Follow a response ID into Loki logs, then open the trace ID in Tempo. Inspect which operation took the time. Never record CV content, prompts or replies.')+
+stage('cloud','4 · Move to the cloud','O3 #30','Use hosted Grafana first to limit maintenance. Later add token counts, import outcomes and model errors. Keep IDs out of metric labels.')+
+'</div><p class="small">Example alert for practice only · over 5% server errors for two minutes at a minimum of 20 requests per minute. For a quiet portfolio, pair low-volume alerts with a scheduled health check.</p>'
+}
+function repos(){return '<div class="columns"><article class="card service"><div class="eyebrow">Existing · Service engineer</div><h2>ask-cv / ask-cv</h2><p>Application behavior and the Docker image stay together.</p><ul><li>FastAPI, Jinja, HTMX, database migrations, tests, CI and Pages.</li><li>Cloud lead contributes instrumentation PRs here for #29–31. Service engineer reviews the app behavior.</li><li>Keep make up, make test and make lint independent of cloud credentials and the telemetry stack.</li></ul>'+link(repo,'Repository')+' · '+link(repo+'blob/main/docs/product-vision.md','Product vision')+'</article>'+
+'<article class="card cloud"><div class="eyebrow">Proposed · Cloud lead</div><h2>ask-cv / ask-cv-infra</h2><p>Create a private repo when the first reusable configuration is ready to commit. Start C1 without it.</p><ul><li>Terraform, environment configuration, release workflows, OTel Collector configuration, dashboards and alerts.</li><li>Runbooks, recovery drills and Kubernetes labs. No secrets, state files, private profiles or copied application source.</li><li>Separate access for deployment. Two repositories add coordination, so keep one board and one release contract.</li></ul></article></div>'+
+'<section class="note"><h3>How to hand off a release</h3><p>Service CI tests an image and records its commit, digest and schema revision. The cloud workflow takes that digest, checks migration compatibility, smoke-tests a fictional CV and asks for approval. Both verify the result. Keep the previous compatible digest and backup for recovery.</p></section>'+
+'<div class="section"><h2>Run the backlog together</h2></div><div class="columns">'+stage('service','Service · one small PR at a time','#17 #18 #38','Begin with #17. The service engineer writes the test and explains the request flow. Pair on #38 before publication. Review progress by demo, without a cloud deadline.')+
+stage('cloud','Cloud · one experiment at a time','C1 C2 #29','Start C1, then C2. If access or billing is pending, pick #29. Keep a short record of the failure, recovery and actual spend for each experiment.')+
+'</div><p class="lead">Keep the five proposed epics on one board. Add a Track field with Service, Cloud and Together, then save one view per track. Convert only the next small experiment into an issue. Use the actual issue for status and link it to its parent draft or epic. The lettered tasks are proposals in this file only.</p>'+
+'<div class="section"><h2>Cost guardrails</h2><p class="lead">USD planning assumptions for small, fictional workloads. No budget or provider commitment. Check live rates in your region before each exercise.</p></div>'+
+'<div class="cost"><b>Local · $0 cloud</b><span>Use a fake model, local Grafana LGTM for development, and kind. Stop the extra stack after each lab to free memory.</span></div>'+
+'<div class="cost"><b>Cloud Run · usage based</b><span>Use short-lived private revisions and zero minimum instances. Account for registry, logs, transfer and builds. Set a teardown time and alerts. Verify actual charges after cleanup.</span></div>'+
+'<div class="cost"><b>Hosting · ~$7–15/month</b><span>Illustrative small VM allowance. A $7 Lightsail Linux instance is a comparison point, not a GCP quote. Add off-host backups, domain, network and any external database. Cloud Run local files disappear when an instance stops.</span></div>'+
+'<div class="cost"><b>Telemetry · variable</b><span>Start within hosted allowances if available. Watch ingest volume, retention, active series and egress. Exclude raw paths and user content.</span></div>'+
+'<div class="cost"><b>Chat · usage based</b><span>For 1,000 turns at 2,000 input and 400 output tokens each, assumed rates of $1 and $5 per million respectively give $4. Measure all calls, retries and history. Enforce the agreed limit in the service.</span></div>'+
+'<div class="cost"><b>GKE · optional</b><span>Allow $0.10 per cluster-hour before credits plus workloads, disks and networking. Only provision after a local exercise exposes a specific gap. Verify removal of billable resources.</span></div>'+
+'<div class="section"><h3>Reference material</h3><div class="sources">'+[
+['https://docs.cloud.google.com/run/docs/authenticating/developers','Private Cloud Run'],
+['https://docs.cloud.google.com/run/docs/container-contract','Container storage'],
+['https://cloud.google.com/run/pricing','Cloud Run rates'],
+['https://docs.cloud.google.com/billing/docs/how-to/budgets','Billing alerts'],
+['https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html','VM benchmark'],
+['https://cloud.google.com/kubernetes-engine/pricing','GKE pricing'],
+['https://opentelemetry.io/docs/collector/','OTel Collector'],
+['https://grafana.com/docs/opentelemetry/docker-lgtm/','Grafana LGTM'],
+['https://grafana.com/pricing/','Hosted quotas'],
+['https://docs.github.com/en/actions/concepts/security/openid-connect','GitHub OIDC']].map(a=>link(...a)).join('')+'</div></div>'}
+function render(){
+$('heading').textContent=views[view][1];$('subtitle').textContent=views[view][2];
+$('tabs').innerHTML=Object.keys(views).map(k=>'<button data-view="'+k+'" aria-current="'+(view===k)+'">'+views[k][0]+'</button>').join('');
+$('page').innerHTML=view==='home'?home():view==='graf'?graf():view==='repos'?repos():backlog();
+$('storage').textContent=(saved?'Progress is local to this browser. ':'Browser storage unavailable. ')+'Save a copy to share progress. No GitHub sync. · '+done.size+' of '+tasks.length+' tasks marked done';
+}
+document.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+if(b.dataset.view){view=b.dataset.view;filter='all';render();window.scrollTo(0,0);$('tabs').querySelector('[aria-current=true]').focus({preventScroll:true})}
+else if(b.dataset.task){if(!$('detail').open)historyStack=[];detail(b.dataset.task)}
+else if(b.dataset.sim){incident=b.dataset.sim==='fail';render();$('page').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+else if(b.id==='close')$('detail').close();
+else if(b.id==='back'){historyStack.pop();detail(historyStack.at(-1),false)}
+else if(b.id==='toggle')toggle();
+else if(b.id==='print')window.print();
+else if(b.id==='save'){
+const copy=document.documentElement.cloneNode(true);
+for(const id of ['detail','tabs','page','storage'])copy.querySelector('#'+id).replaceChildren();
+copy.querySelector('#detail').removeAttribute('open');
+copy.querySelector('#snapshot').textContent=JSON.stringify({done:[...done],key:Date.now().toString(36)});
+const blob=new Blob(['<!doctype html>',copy.outerHTML],{type:'text/html;charset=utf-8'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AskCV-roadmap-'+new Date().toISOString().slice(0,10)+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+});
+document.addEventListener('change',e=>{if(e.target.id==='filter'){filter=e.target.value;render();$('filter').focus()}});
+render();
+</script>
+</body>
+</html>
