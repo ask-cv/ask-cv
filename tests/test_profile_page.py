@@ -5,6 +5,7 @@ from app import main
 from app.models import Profile
 
 
+# Полная страница, HTML-фрагмент и API должны показывать один профиль.
 def test_page_and_htmx_fragment_use_the_same_profile_as_the_api(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

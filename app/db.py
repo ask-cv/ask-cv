@@ -6,9 +6,11 @@ from uuid import UUID, uuid4
 from app.models import ProfileDraft, StoredProfile
 
 
+# При старте приложения создаём структуру базы SQLite, если её ещё нет.
 def migrate(database_path: Path) -> None:
     database_path.parent.mkdir(parents=True, exist_ok=True)
 
+    # Контекст connection управляет транзакцией, а closing закрывает соединение.
     with closing(sqlite3.connect(database_path)) as connection, connection:
         connection.execute("BEGIN IMMEDIATE")
         version = connection.execute("PRAGMA user_version").fetchone()[0]
@@ -35,6 +37,7 @@ class DuplicateSlugError(ValueError):
     """Raised when a profile already uses the requested slug."""
 
 
+# Создаём профиль с уникальным адресом. Ошибку дубликата можно обработать отдельно.
 def create_profile(
     database_path: Path, slug: str, draft: ProfileDraft
 ) -> StoredProfile:
@@ -55,6 +58,7 @@ def create_profile(
     return profile
 
 
+# Поиск по адресу может ничего не найти. Тогда результатом будет None.
 def get_profile(database_path: Path, slug: str) -> StoredProfile | None:
     with closing(sqlite3.connect(database_path)) as connection:
         row = connection.execute(
@@ -77,6 +81,7 @@ class ProfileNotFoundError(LookupError):
     """Raised when no profile has the requested ID."""
 
 
+# Записываем черновик конкретного профиля по его идентификатору.
 def save_draft(database_path: Path, profile_id: UUID, draft: ProfileDraft) -> None:
     draft = ProfileDraft.model_validate(draft)
     with closing(sqlite3.connect(database_path)) as connection, connection:
